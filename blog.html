@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スタッフブログ | やまふく整骨院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.blog-list { display: grid; gap: 18px; }
+.blog-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.blog-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.blog-thumb { aspect-ratio: 4/3; border-radius: var(--radius-sm); overflow: hidden; }
+.blog-thumb .img-ph { width: 100%; height: 100%; border-radius: 0; font-size: 10px;}
+.blog-card h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 17px;
+  margin: 0 0 8px;
+  color: var(--color-primary-dark);
+  line-height: 1.5;
+}
+.blog-card p { font-size: 12px; color: var(--color-text-sub); line-height: 1.7; margin: 0 0 10px; }
+.blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--color-text-light);}
+.blog-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.blog-tag {
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 500;
+}
+.blog-date { font-family: var(--font-mono);}
+
+/* sidebar */
+.search-box {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 14px;
+  display: flex; gap: 8px;
+  margin-bottom: 18px;
+}
+.search-box input {
+  flex: 1; border: none; background: transparent;
+  font-family: var(--font-jp); font-size: 13px;
+  outline: none;
+}
+.search-box button {
+  background: var(--color-primary);
+  border: none; color: #fff;
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.popular-list { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--color-border-light); padding: 14px; margin-bottom: 18px;}
+.popular-list h5 {
+  font-size: 13px; font-family: var(--font-jp-serif);
+  color: var(--color-primary-dark); margin: 0 0 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.popular-item {
+  display: grid; grid-template-columns: 36px 1fr; gap: 10px;
+  font-size: 11px; padding: 8px 0;
+  border-bottom: 1px dashed var(--color-border-light);
+  align-items: center;
+}
+.popular-item:last-child { border-bottom: none; }
+.popular-item .num {
+  width: 24px; height: 24px;
+  background: var(--color-primary);
+  color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 700;
+}
+.popular-item strong { display: block; color: var(--color-primary-dark); margin-bottom: 2px; line-height: 1.4;}
+.popular-item .date { color: var(--color-text-light); font-family: var(--font-mono); font-size: 10px; }
+
+.cat-list { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--color-border-light); overflow: hidden; }
+.cat-list h5 {
+  margin: 0; padding: 12px 14px;
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  font-size: 13px; font-family: var(--font-jp-serif);
+}
+.cat-list ul { list-style: none; padding: 0; margin: 0;}
+.cat-list li + li { border-top: 1px solid var(--color-border-light); }
+.cat-list a { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 12.5px; transition: background 0.15s ease; }
+.cat-list a:hover { background: var(--color-bg-cream); color: var(--color-primary); }
+.cat-list a small { color: var(--color-text-light); font-family: var(--font-mono); }
+
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 28px;}
+.pagination a {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  background: #fff; border: 1px solid var(--color-border-light);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+.pagination a:hover { background: var(--color-primary-bg); }
+.pagination a.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+@media (max-width: 720px) {
+  .blog-card { grid-template-columns: 1fr; }
+  .blog-thumb { aspect-ratio: 16/9; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+  <nav class="breadcrumb"><ol><li><a href="index.html">ホーム</a></li><li>スタッフブログ</li></ol></nav>
+  <div class="page-hero">
+    <div class="page-hero-icon reveal">
+      <div class="icon-circle">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#5b8a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="36" height="40" rx="3"/><path d="M20 20h20M20 28h20M20 36h14"/><circle cx="42" cy="42" r="6" fill="#fff"/><path d="M40 42l1.5 1.5L44 41" /></svg>
+      </div>
+      <div class="ja">スタッフ<br>ブログ</div>
+    </div>
+    <div class="page-hero-title reveal">
+      <h1>スタッフブログ</h1>
+      <p class="lead">じっくり身体を整えたい方へ向けて、個別対応型の整体を利用するときの考え方やセルフケアのヒントをまとめています。</p>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" placeholder="キーワードを検索">
+        <button aria-label="検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </div>
+      <div class="popular-list">
+        <h5>📊 人気の記事</h5>
+        <div class="popular-item"><div class="num">1</div><div><strong>小規模な整体院を選ぶときに確認したいポイント</strong><div class="date">2024.10.10</div></div></div>
+        <div class="popular-item"><div class="num">2</div><div><strong>肩こりが続くときに見直したい日常習慣</strong><div class="date">2024.09.11</div></div></div>
+        <div class="popular-item"><div class="num">3</div><div><strong>腰の重さを放置しないためのセルフチェック</strong><div class="date">2024.08.12</div></div></div>
+        <div class="popular-item"><div class="num">4</div><div><strong>静かな環境で相談したい方に合う整体院とは</strong><div class="date">2024.07.13</div></div></div>
+        <div class="popular-item"><div class="num">5</div><div><strong>全身の疲れが抜けにくいときの考え方</strong><div class="date">2024.06.14</div></div></div>
+      </div>
+      <div class="cat-list">
+        <h5>カテゴリー</h5>
+        <ul>
+          <li><a href="#">首・肩の痛み <small>(12)</small></a></li>
+          <li><a href="#">腰痛 <small>(20)</small></a></li>
+          <li><a href="#">膝の痛み <small>(8)</small></a></li>
+          <li><a href="#">姿勢・骨盤 <small>(11)</small></a></li>
+          <li><a href="#">スポーツ障害 <small>(7)</small></a></li>
+          <li><a href="#">交通事故・むち打ち <small>(5)</small></a></li>
+          <li><a href="#">セルフケア・ストレッチ <small>(15)</small></a></li>
+          <li><a href="#">お知らせ <small>(9)</small></a></li>
+          <li><a href="#">院長コラム <small>(10)</small></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <div class="blog-list">
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="小規模な整体院を選ぶときに確認したいポイント" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>小規模な整体院を選ぶときに確認したいポイント</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.10.10</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?w=400&q=80" alt="肩こりが続くときに見直したい日常習慣" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>肩こりが続くときに見直したい日常習慣</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.09.11</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80" alt="腰の重さを放置しないためのセルフチェック" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>腰の重さを放置しないためのセルフチェック</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.08.12</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?w=400&q=80" alt="静かな環境で相談したい方に合う整体院とは" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>静かな環境で相談したい方に合う整体院とは</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.07.13</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&q=80" alt="全身の疲れが抜けにくいときの考え方" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>全身の疲れが抜けにくいときの考え方</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.06.14</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80" alt="個別対応の整体院で相談しやすい内容" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>個別対応の整体院で相談しやすい内容</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.05.15</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1486218119243-13883505764c?w=400&q=80" alt="姿勢のクセに気づくためのヒント" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>姿勢のクセに気づくためのヒント</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.04.16</span>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card reveal">
+          <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80" alt="定期メンテナンスを続けるメリット" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div>
+            <h4>定期メンテナンスを続けるメリット</h4>
+            <p>やまふく整骨院は、松茂町エリアで小規模整体型の店舗として捉えるのが最も近いです。個別対応しやすい雰囲気があり、じっくり身体を整えたい方へ向けた内容に整理しています。</p>
+            <div class="blog-meta">
+              <div class="blog-tags"><span class="blog-tag">個別整体・慢性ケア</span><span class="blog-tag">セルフケア</span></div>
+              <span class="blog-date">2024.03.17</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <nav class="pagination">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">…</a>
+        <a href="#">»</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>IchiharaSite.init('blog');</script>
+</body>
+</html>
